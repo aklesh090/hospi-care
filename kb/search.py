@@ -20,7 +20,7 @@ _STOPWORDS = {
     "a", "an", "and", "are", "at", "be", "by", "can", "do", "does", "for", "from",
     "how", "i", "in", "is", "it", "me", "my", "of", "on", "or", "the", "to",
     "what", "when", "where", "which", "who", "will", "with", "you", "your",
-    "citycare", "multispeciality", "hospital", "mumbai",
+    "hospicare", "multispeciality", "hospital", "mumbai",
 }
 
 

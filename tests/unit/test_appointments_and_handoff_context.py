@@ -10,7 +10,7 @@ from app.agent.handoff import update_session_from_user_text
 from app.agent.mcp_client import MCPAgentClient
 from app.agent.prompts import BASE_SYSTEM_PROMPT, build_turn_context_note
 from app.agent.response_guard import ResponseGuardProcessor, clean_agent_response
-from app.agent.text_agent import CityCareTextAgent
+from app.agent.text_agent import HospicareTextAgent
 from app.agent.voice_pipeline import (
     TranscriptStatusObserver,
     _caller_mentioned_age,
@@ -93,7 +93,7 @@ async def test_handoff_captures_name_age_reason_and_problem_for_operator_console
     assert "headache" in (session.caller_problem or "").lower()
 
     async with MCPAgentClient(database_url=db_url) as client:
-        agent = CityCareTextAgent(client, session=session, handoff_timeout_sec=0.1)
+        agent = HospicareTextAgent(client, session=session, handoff_timeout_sec=0.1)
         await agent.handle_user_turn("Please connect me to a human receptionist")
 
     with SessionLocal() as db:
@@ -238,9 +238,9 @@ def test_groq_stt_provider_and_bot_echo_filter():
     turn_state = {
         "bot_speaking": False,
         "bot_stopped_ts": time.perf_counter(),
-        "last_bot_text": "Hello, CityCare Hospital. How can I help you today?",
+        "last_bot_text": "Hello, Hospicare Hospital. How can I help you today?",
     }
-    assert _is_bot_acoustic_echo("Hello, CityCare Hospital.", turn_state) is True
+    assert _is_bot_acoustic_echo("Hello, Hospicare Hospital.", turn_state) is True
     assert _is_bot_acoustic_echo("Yes", turn_state) is False
     assert _is_bot_acoustic_echo("My name is Aarav Sharma.", turn_state) is False
 
@@ -510,7 +510,7 @@ async def test_emergency_gate_ignores_startup_hallucination_and_post_closing_spe
     turn_state = {
         "bot_speaking": False,
         "bot_stopped_ts": 0.0,
-        "last_bot_text": "Hello, CityCare Hospital. How can I help you today?",
+        "last_bot_text": "Hello, Hospicare Hospital. How can I help you today?",
         "call_start_ts": time.perf_counter(),
         "closing": False,
     }

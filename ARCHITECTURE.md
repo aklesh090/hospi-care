@@ -1,4 +1,4 @@
-# CityCare Voice Receptionist — Architecture
+# Hospicare Voice Receptionist — Architecture
 
 ## 1. System Diagram
 
@@ -48,7 +48,7 @@ Observability & Ops:
 - **Static Prefix Prompt Caching (`app/agent/prompts.py`)**: `BASE_SYSTEM_PROMPT` stays byte-identical across turns; dynamic date/time and history summary sit in a lightweight turn note (`build_turn_context_note`).
 - **Filler Phrases**: Context-specific filler (`"One moment, checking the doctor's schedule."`) plays while MCP tools execute.
 - **SQL Slot Computation**: All slot availability, leaves, holidays, and past-time exclusions run deterministically in SQLAlchemy (`hospital_api/slots.py`), never in the LLM.
-- **History Trimming**: `CityCareTextAgent` trims conversation context to the last 10 turns + rolling summary.
+- **History Trimming**: `HospicareTextAgent` trims conversation context to the last 10 turns + rolling summary.
 
 ## 4. Provider Swap Instructions
 
@@ -57,4 +57,4 @@ Every external provider lives behind an interface in `app/providers/`:
 - **STT (`app/providers/stt.py`)**: Implement `STTProvider.build_pipecat_service()`, register the key in `get_stt_provider()`, and set `STT_PROVIDER=<name>` in `.env`.
 - **LLM (`app/providers/llm.py`)**: Implement `LLMProvider` (`build_pipecat_service`, `generate_text`, `embed_texts`), register in `get_llm_provider()`, and set `LLM_PROVIDER=<name>`, `LLM_MAIN_MODEL=...`, `LLM_FAST_MODEL=...` in `.env`.
 - **TTS (`app/providers/tts.py`)**: Implement `TTSProvider.build_pipecat_service()`, register in `get_tts_provider()`, and set `TTS_PROVIDER=<name>` in `.env`.
-- **Database (`app/providers/db.py`)**: Change `DATABASE_URL` in `.env` from `sqlite:///./citycare.db` to `postgresql+psycopg://...` (partial unique index supports both SQLite and Postgres).
+- **Database (`app/providers/db.py`)**: Change `DATABASE_URL` in `.env` from `sqlite:///./hospicare.db` to `postgresql+psycopg://...` (partial unique index supports both SQLite and Postgres).

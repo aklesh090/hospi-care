@@ -1,6 +1,6 @@
-# CityCare Voice Receptionist
+# Hospicare Voice Receptionist
 
-CityCare Voice Receptionist is an AI phone agent for multispeciality hospitals, where each department has specialist doctors with different schedules. Today, patients have to visit or call the front desk to book appointments, and staffing enough receptionists to answer every call is difficult and costly. Our agent takes these routine calls in English, Hindi, or Hinglish. It answers hospital questions from an approved knowledge base and checks each doctor's real availability. After verifying the caller's identity, it books, reschedules, or cancels appointments end-to-end, confirming only after the hospital system succeeds. Anything it can't handle safely, such as emergencies, unclear requests, or system failures, is handed to a human staff member with a short call summary, which reduces mistakes and lets staff focus on cases that need them.
+Hospicare Voice Receptionist is an AI phone agent for multispeciality hospitals, where each department has specialist doctors with different schedules. Today, patients have to visit or call the front desk to book appointments, and staffing enough receptionists to answer every call is difficult and costly. Our agent takes these routine calls in English, Hindi, or Hinglish. It answers hospital questions from an approved knowledge base and checks each doctor's real availability. After verifying the caller's identity, it books, reschedules, or cancels appointments end-to-end, confirming only after the hospital system succeeds. Anything it can't handle safely, such as emergencies, unclear requests, or system failures, is handed to a human staff member with a short call summary, which reduces mistakes and lets staff focus on cases that need them.
 
 ---
 
@@ -100,7 +100,7 @@ Common `.env` settings:
 | `DEEPGRAM_API_KEY` | Deepgram API key (if `STT_PROVIDER=deepgram`) | *(set in `.env`)* |
 | `CARTESIA_API_KEY` | Cartesia TTS API key | *(set in `.env`)* |
 | `CARTESIA_VOICE_ID` | Optional custom Cartesia voice ID | *(optional)* |
-| `DATABASE_URL` | SQLAlchemy database URL | `sqlite:///./citycare.db` |
+| `DATABASE_URL` | SQLAlchemy database URL | `sqlite:///./hospicare.db` |
 | `KB_MIN_SCORE` | Minimum grounding similarity score for KB answers | `0.55` |
 | `TOOL_TIMEOUT_SEC` | Timeout in seconds for MCP tool calls | `4` |
 | `HANDOFF_TIMEOUT_SEC` | Seconds before unanswered handoff creates a callback | `15` |
@@ -112,7 +112,7 @@ Common `.env` settings:
 python -m scripts.seed
 ```
 
-Seeds 7 hospital departments, 8 doctors with multi-window schedules, leave dates, holidays, sample patients, and sample appointments into `citycare.db`.
+Seeds 7 hospital departments, 8 doctors with multi-window schedules, leave dates, holidays, sample patients, and sample appointments into `hospicare.db`.
 
 ---
 

@@ -13,7 +13,7 @@ import numpy as np
 
 from app.agent.mcp_client import MCPAgentClient
 from app.agent.response_guard import _CONFIRMATION_CLAIM_RE
-from app.agent.text_agent import CityCareTextAgent
+from app.agent.text_agent import HospicareTextAgent
 from app.config import BASE_DIR, get_settings
 from app.metrics import MetricsLogger
 from app.providers.db import Base, create_db_engine, get_session_factory
@@ -38,7 +38,7 @@ class ScenarioResult:
 
 
 def setup_isolated_db(tag: str) -> tuple[str, Any, Path]:
-    tmp_dir = Path(tempfile.mkdtemp(prefix=f"citycare_sim_{tag}_"))
+    tmp_dir = Path(tempfile.mkdtemp(prefix=f"hospicare_sim_{tag}_"))
     db_path = tmp_dir / f"{tag}.db"
     db_url = f"sqlite:///{db_path.as_posix()}"
     engine = create_db_engine(db_url)
@@ -91,7 +91,7 @@ async def run_text_scenario(
     try:
         use_live_gemini = bool(get_settings().gemini_api_key) and os.getenv("SIM_OFFLINE", "1") != "1"
         async with MCPAgentClient(database_url=db_url) as client:
-            agent = CityCareTextAgent(
+            agent = HospicareTextAgent(
                 client,
                 session=session,
                 handoff_timeout_sec=handoff_timeout_sec,

@@ -1,11 +1,6 @@
- # CityCare Voice Receptionist — Project Requirements & Specification
+ # Hospicare Voice Receptionist — Project Requirements & Specification
 
-> AI voice agent for hospital appointment booking.
-> Built for: GDG on Campus VCET Mini Hackathon (PS-01 · AI Voice Agent), sponsored by Dimensity Labs.
-> Submission deadline: **5 Dec 2026, 11:59 PM IST**.
-> Build tool: Google Antigravity (agentic IDE). This file is the single source of truth for the coding agent.
-
----
+>
 
 ## 0. Instructions for the coding agent (read first)
 
@@ -37,7 +32,7 @@ The agent must **never invent information** and **never claim an action succeede
 
 ## 3. Hospital domain (seed data)
 
-**Hospital:** CityCare Multispeciality Hospital (fictional), Mumbai.
+**Hospital:** Hospicare Multispeciality Hospital (fictional), Mumbai.
 
 - OPD hours: Mon–Sat 9:00–20:00; Sun 10:00–14:00 (limited doctors).
 - Emergency: 24×7. Voice agent does **not** book emergencies (see Safety Rule S6).
@@ -111,7 +106,7 @@ Rules:
 ## 6. Functional requirements
 
 ### F1. Conversation & voice
-- Greet within 1 s of connect: "Namaste, CityCare Hospital. How can I help you today?"
+- Greet within 1 s of connect: "Namaste, Hospicare Hospital. How can I help you today?"
 - Streaming STT → LLM → TTS; stop speaking immediately on barge-in.
 - Understand English, Hindi, and Hinglish; reply in the caller's language style (keep it simple).
 - Short spoken replies (1–2 sentences). Read dates/times naturally ("Friday, 5 December at 4:20 PM").
@@ -258,14 +253,14 @@ Never auto-deploy without operator approval.
 
 ## 12. Frontend pages
 
-- `/` **Call page**: big "Call CityCare" button, live status (listening / thinking / speaking), live transcript.
+- `/` **Call page**: big "Call Hospicare" button, live status (listening / thinking / speaking), live transcript.
 - `/operator` **Operator console**: pending handoffs with summary + Accept, callback requests, improvement proposals (approve/reject/rollback), mock OTP display.
 - **Dashboard** (Streamlit): calls, resolution rate, P50/P95 latency, cost per call, cost per resolved call, per-model usage, latest test results.
 
 ## 13. Repository layout
 
 ```
-citycare-voice-agent/
+hospicare-voice-agent/
 ├── app/
 │   ├── main.py              # FastAPI app: pages, WebRTC offer endpoint
 │   ├── agent/               # pipecat pipeline, prompts, router, response guard
@@ -327,7 +322,7 @@ LLM_FAST_MODEL=
 STT_PROVIDER=deepgram
 LLM_PROVIDER=gemini
 TTS_PROVIDER=cartesia
-DATABASE_URL=sqlite:///./citycare.db
+DATABASE_URL=sqlite:///./hospicare.db
 KB_MIN_SCORE=0.55
 TOOL_TIMEOUT_SEC=4
 HANDOFF_TIMEOUT_SEC=15

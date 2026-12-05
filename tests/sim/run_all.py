@@ -90,7 +90,7 @@ async def run_all_scenarios() -> dict[str, Any]:
 
 def main() -> None:
     report = asyncio.run(run_all_scenarios())
-    print("=== CityCare Simulated Caller Suite ===")
+    print("=== Hospicare Simulated Caller Suite ===")
     for s in report["scenarios"]:
         status = "PASS" if s["passed"] else "FAIL"
         print(f"  [{status}] {s['id']} {s['name']}: {s['reason']}")

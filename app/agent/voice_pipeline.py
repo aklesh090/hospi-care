@@ -499,7 +499,7 @@ async def run_voice_bot(
     *,
     caller_phone: str | None = None,
 ) -> None:
-    """Run the full CityCare AI voice receptionist pipeline for one WebRTC call."""
+    """Run the full Hospicare AI voice receptionist pipeline for one WebRTC call."""
     settings = get_settings()
     recorded_phone = normalize_phone(caller_phone or "")
     if len(recorded_phone) < 10:
@@ -688,7 +688,7 @@ async def run_voice_bot(
         async def handle_end_call(params: FunctionCallParams):
             closing_msg = (
                 (params.arguments or {}).get("closing_message")
-                or "Thank you for calling CityCare Hospital. Take care and goodbye."
+                or "Thank you for calling Hospicare Hospital. Take care and goodbye."
             ).strip()
             observer.closing_pending = True
             observer.closing_message = closing_msg
@@ -748,7 +748,7 @@ async def run_voice_bot(
                 return
             greeted = True
             await worker.queue_frame(
-                TTSSpeakFrame(text="Hello, CityCare Hospital. How can I help you today?")
+                TTSSpeakFrame(text="Hello, Hospicare Hospital. How can I help you today?")
             )
 
         @worker.event_handler("on_pipeline_started")

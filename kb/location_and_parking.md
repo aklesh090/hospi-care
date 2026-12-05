@@ -1,7 +1,7 @@
-# CityCare Location, Directions & Parking
+# Hospicare Location, Directions & Parking
 
 ## Hospital Address & Directions
-- Address: CityCare Multispeciality Hospital, 42 Link Road, Bandra West, Mumbai 400050.
+- Address: Hospicare Multispeciality Hospital, 42 Link Road, Bandra West, Mumbai 400050.
 - Landmark: Opposite Hill Road Garden, 500 meters from Bandra Railway Station (West exit).
 - Nearest Metro: Bandra Metro Station on Aqua Line 3 (approximately 10 minutes by auto).
 

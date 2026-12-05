@@ -11,7 +11,7 @@ def _mock_llm(messages, turn_tools):
     chunks = turn_tools[-1][1]["data"].get("chunks", [])
     if chunks:
         return {
-            "text": "On Sunday, CityCare Hospital OPD timings are 10:00 AM to 2:00 PM with limited doctors."
+            "text": "On Sunday, Hospicare Hospital OPD timings are 10:00 AM to 2:00 PM with limited doctors."
         }
     return {"text": "I don't have that information. Would you like me to connect you to our front desk?"}
 

@@ -1,4 +1,4 @@
-# CityCare Visiting Hours, Cancellation Policy & Lab Reports
+# Hospicare Visiting Hours, Cancellation Policy & Lab Reports
 
 ## Inpatient Visiting Hours
 - General Wards and Private Rooms: Morning 11:00 AM to 1:00 PM and Evening 5:00 PM to 7:00 PM.

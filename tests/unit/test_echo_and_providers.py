@@ -75,7 +75,7 @@ def test_fastapi_serves_health_and_call_page():
 
     page = client.get("/")
     assert page.status_code == 200
-    assert "Call CityCare" in page.text
+    assert "Call Hospicare" in page.text
 
 
 @pytest.mark.asyncio

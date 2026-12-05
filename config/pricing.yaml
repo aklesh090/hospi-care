@@ -1,4 +1,4 @@
-# Unit pricing in USD for CityCare Voice Receptionist observability
+# Unit pricing in USD for Hospicare Voice Receptionist observability
 stt:
   deepgram:
     per_minute: 0.0043  # Deepgram Nova-2/Nova-3 streaming

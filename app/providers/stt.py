@@ -6,7 +6,7 @@ from typing import Any
 from app.config import Settings, get_settings
 
 HOSPITAL_KEYTERMS = [
-    "CityCare",
+    "Hospicare",
     "Dr. Anil Mehta",
     "Dr. Priya Shah",
     "Dr. Rohan Kulkarni",
@@ -84,7 +84,7 @@ class GroqSTTProvider(STTProvider):
     """Groq Whisper-large-v3-turbo STT provider tuned for Indian English & Indian names."""
 
     DEFAULT_PROMPT = (
-        "CityCare Multispeciality Hospital, Dr. Anil Mehta, Dr. Priya Shah, "
+        "Hospicare Multispeciality Hospital, Dr. Anil Mehta, Dr. Priya Shah, "
         "Dr. Rohan Kulkarni, Dr. Sneha Iyer, Dr. Farhan Qureshi, Dr. Kavita Rao, "
         "Dr. Vikram Desai, Dr. Neha Joshi, Aarav Sharma, Cardiology, Pediatrics, "
         "Orthopedics, Gynecology, Dermatology, ENT, appointment, reschedule, cancel."

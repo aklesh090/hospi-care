@@ -1,4 +1,4 @@
-"""MCP Server exposing all 13 CityCare Hospital tools (Section 6 F9).
+"""MCP Server exposing all 13 Hospicare Hospital tools (Section 6 F9).
 
 Business logic is delegated exclusively to hospital_api.service and kb.
 Verified patient identity is stored in the per-session CallSession, never accepted
@@ -18,8 +18,8 @@ from app.session import CallSession
 from hospital_api import service
 
 mcp = MCPServer(
-    name="citycare-hospital",
-    instructions="CityCare Multispeciality Hospital deterministic receptionist tools.",
+    name="hospicare-hospital",
+    instructions="Hospicare Multispeciality Hospital deterministic receptionist tools.",
 )
 
 _SESSIONS: dict[str, CallSession] = {}
@@ -90,7 +90,7 @@ def reset_sessions() -> None:
 
 @mcp.tool()
 def search_kb(query: str) -> dict[str, Any]:
-    """Search CityCare Hospital knowledge base markdown docs and return scored chunks."""
+    """Search Hospicare Hospital knowledge base markdown docs and return scored chunks."""
     try:
         from kb.search import search_kb as kb_search_fn
 
@@ -104,7 +104,7 @@ def search_kb(query: str) -> dict[str, Any]:
 
 @mcp.tool()
 def list_departments() -> dict[str, Any]:
-    """List all active departments at CityCare Multispeciality Hospital."""
+    """List all active departments at Hospicare Multispeciality Hospital."""
     with _get_db() as db:
         return service.list_departments(db)
 

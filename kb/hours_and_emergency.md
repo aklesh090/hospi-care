@@ -1,4 +1,4 @@
-# CityCare Hospital Hours, Holidays & Emergency Information
+# Hospicare Hospital Hours, Holidays & Emergency Information
 
 ## OPD Timings
 - Monday to Saturday: 9:00 AM to 8:00 PM (09:00 to 20:00).

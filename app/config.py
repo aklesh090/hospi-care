@@ -13,7 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 class Settings(BaseModel):
-    """Runtime settings for CityCare Voice Receptionist."""
+    """Runtime settings for Hospicare Voice Receptionist."""
 
     gemini_api_key: str = Field(default_factory=lambda: os.getenv("GEMINI_API_KEY", ""))
     deepgram_api_key: str = Field(default_factory=lambda: os.getenv("DEEPGRAM_API_KEY", ""))
@@ -42,7 +42,7 @@ class Settings(BaseModel):
     tts_provider: str = Field(default_factory=lambda: os.getenv("TTS_PROVIDER", "cartesia"))
 
     database_url: str = Field(
-        default_factory=lambda: os.getenv("DATABASE_URL", "sqlite:///./citycare.db")
+        default_factory=lambda: os.getenv("DATABASE_URL", "sqlite:///./hospicare.db")
     )
     kb_min_score: float = Field(default_factory=lambda: float(os.getenv("KB_MIN_SCORE", "0.55")))
     tool_timeout_sec: float = Field(

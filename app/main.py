@@ -1,4 +1,4 @@
-"""FastAPI entrypoint for CityCare Voice Receptionist."""
+"""FastAPI entrypoint for Hospicare Voice Receptionist."""
 
 import asyncio
 from contextlib import asynccontextmanager
@@ -61,7 +61,7 @@ async def lifespan(_app: FastAPI):
     settings = get_settings()
     engine = get_session_factory(settings.database_url).kw["bind"]
     init_db(engine)
-    logger.info(f"CityCare server starting (APP_MODE={settings.app_mode})")
+    logger.info(f"Hospicare server starting (APP_MODE={settings.app_mode})")
     yield
     await small_webrtc_handler.close()
     for t in list(_active_bot_tasks):
@@ -70,7 +70,7 @@ async def lifespan(_app: FastAPI):
         await asyncio.gather(*_active_bot_tasks, return_exceptions=True)
 
 
-app = FastAPI(title="CityCare Voice Receptionist", lifespan=lifespan)
+app = FastAPI(title="Hospicare Voice Receptionist", lifespan=lifespan)
 app.include_router(hospital_router)
 
 

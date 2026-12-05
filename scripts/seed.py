@@ -1,4 +1,4 @@
-"""Deterministic seed script for CityCare Multispeciality Hospital (Section 3)."""
+"""Deterministic seed script for Hospicare Multispeciality Hospital (Section 3)."""
 
 from datetime import date, datetime, time, timedelta
 
@@ -276,7 +276,7 @@ def main() -> None:
     SessionLocal = get_session_factory()
     with SessionLocal() as session:
         summary = seed_database(session, reference_date=date.today())
-    print(f"Seeded CityCare DB: {summary}")
+    print(f"Seeded Hospicare DB: {summary}")
 
 
 if __name__ == "__main__":

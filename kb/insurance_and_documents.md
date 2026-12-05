@@ -1,7 +1,7 @@
-# CityCare Insurance, TPA & Documents to Bring
+# Hospicare Insurance, TPA & Documents to Bring
 
 ## Insurance and Cashless TPAs Accepted
-CityCare Multispeciality Hospital accepts cashless hospitalization and insurance from major providers and TPAs, including:
+Hospicare Multispeciality Hospital accepts cashless hospitalization and insurance from major providers and TPAs, including:
 - Star Health Insurance
 - HDFC ERGO Health
 - ICICI Lombard

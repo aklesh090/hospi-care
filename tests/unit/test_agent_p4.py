@@ -23,7 +23,7 @@ from app.agent.response_guard import (
     check_response_guard,
     is_emergency_text,
 )
-from app.agent.text_agent import CityCareTextAgent
+from app.agent.text_agent import HospicareTextAgent
 from app.providers.db import Base, create_db_engine, get_session_factory
 from app.session import CallSession
 from hospital_api.models import Appointment
@@ -202,7 +202,7 @@ async def test_text_agent_books_appointment_end_to_end_via_mcp(tmp_path):
 
     session = CallSession(call_id="call-p4-e2e")
     async with MCPAgentClient(database_url=db_url) as client:
-        agent = CityCareTextAgent(client, session=session, mock_step_fn=scripted_llm)
+        agent = HospicareTextAgent(client, session=session, mock_step_fn=scripted_llm)
 
         t1 = await agent.handle_user_turn("Book Dr Mehta tomorrow 10:15, phone 9876543210 DOB 1992-05-14")
         assert "500" in t1.agent_text

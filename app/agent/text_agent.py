@@ -1,4 +1,4 @@
-"""Text-mode CityCare agent loop using MCP tools, Gemini (or mock driver), and safety guards."""
+"""Text-mode Hospicare agent loop using MCP tools, Gemini (or mock driver), and safety guards."""
 
 from dataclasses import dataclass, field
 import time
@@ -37,8 +37,8 @@ class AgentTurnResult:
     output_tokens: int = 0
 
 
-class CityCareTextAgent:
-    """Turn-based CityCare agent communicating with business logic strictly via MCPAgentClient."""
+class HospicareTextAgent:
+    """Turn-based Hospicare agent communicating with business logic strictly via MCPAgentClient."""
 
     def __init__(
         self,

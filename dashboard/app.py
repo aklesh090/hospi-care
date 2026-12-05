@@ -1,4 +1,4 @@
-"""Streamlit observability & cost dashboard for CityCare Voice Receptionist (Section 12)."""
+"""Streamlit observability & cost dashboard for Hospicare Voice Receptionist (Section 12)."""
 
 import json
 from pathlib import Path
@@ -11,14 +11,14 @@ from app.metrics import compute_observability_summary
 from app.providers.db import get_session_factory
 from hospital_api.models import CallRecord, TurnMetric
 
-st.set_page_config(page_title="CityCare Observability Dashboard", layout="wide")
-st.title("CityCare Voice Receptionist — Observability & Cost Dashboard")
+st.set_page_config(page_title="Hospicare Observability Dashboard", layout="wide")
+st.title("Hospicare Voice Receptionist — Observability & Cost Dashboard")
 
 settings = get_settings()
 sim_db_path = BASE_DIR / "reports" / "sim_metrics.db"
 default_url = (
     f"sqlite:///{sim_db_path.as_posix()}"
-    if sim_db_path.exists() and not Path("citycare.db").exists()
+    if sim_db_path.exists() and not Path("hospicare.db").exists()
     else settings.database_url
 )
 

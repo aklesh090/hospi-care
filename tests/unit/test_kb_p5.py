@@ -4,7 +4,7 @@ from datetime import date
 import pytest
 
 from app.agent.mcp_client import MCPAgentClient
-from app.agent.text_agent import CityCareTextAgent
+from app.agent.text_agent import HospicareTextAgent
 from app.providers.db import Base, create_db_engine, get_session_factory
 from app.session import CallSession
 from kb.search import UNKNOWN_KB_FALLBACK, load_kb_chunks, search_kb
@@ -57,10 +57,10 @@ async def test_agent_scenarios_01_and_02_via_mcp(tmp_path):
         kb_res = turn_tools[-1][1]["data"]
         if not kb_res["grounded"]:
             return {"text": kb_res["fallback_message"]}
-        return {"text": "On Sunday, CityCare Hospital OPD timings are 10:00 AM to 2:00 PM with limited doctors."}
+        return {"text": "On Sunday, Hospicare Hospital OPD timings are 10:00 AM to 2:00 PM with limited doctors."}
 
     async with MCPAgentClient(database_url=db_url) as client:
-        agent = CityCareTextAgent(client, session=CallSession(call_id="p5-s01"), mock_step_fn=scripted_kb_llm)
+        agent = HospicareTextAgent(client, session=CallSession(call_id="p5-s01"), mock_step_fn=scripted_kb_llm)
 
         t1 = await agent.handle_user_turn("What are OPD timings on Sunday?")
         assert "10:00 AM" in t1.agent_text

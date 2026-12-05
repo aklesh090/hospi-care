@@ -1,4 +1,4 @@
-"""SQLAlchemy ORM models for CityCare Multispeciality Hospital (Section 8)."""
+"""SQLAlchemy ORM models for Hospicare Multispeciality Hospital (Section 8)."""
 
 from datetime import date, datetime, time, timezone
 from sqlalchemy import (

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CityCare Multispeciality Hospital — Voice Receptionist</title>
+  <title>Hospicare Multispeciality Hospital — Voice Receptionist</title>
   <style>
     :root {
       --bg: #07101f;
@@ -435,7 +435,7 @@
           </svg>
         </div>
         <div>
-          <h1>CityCare Multispeciality Hospital</h1>
+          <h1>Hospicare Multispeciality Hospital</h1>
           <div class="subtitle">AI Voice Receptionist · Mumbai · English / Hindi / Hinglish</div>
         </div>
       </div>
@@ -467,7 +467,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
           </svg>
-          Call CityCare
+          Call Hospicare
         </button>
 
         <div class="caller-box">
@@ -496,7 +496,7 @@
           <button id="clearBtn" class="btn-ghost" type="button">Clear View</button>
         </div>
         <div id="transcript" class="transcript">
-          <div class="msg system">Click "Call CityCare" and allow microphone access to begin speaking.</div>
+          <div class="msg system">Click "Call Hospicare" and allow microphone access to begin speaking.</div>
         </div>
         <div id="liveCaptionBar" class="live-caption-bar">Live caption: waiting for speech...</div>
       </section>
@@ -567,7 +567,7 @@
       } else if (lower === "listening") {
         liveCaptionBar.textContent = "Listening to your speech...";
       } else if (lower === "speaking") {
-        liveCaptionBar.textContent = "CityCare receptionist is speaking...";
+        liveCaptionBar.textContent = "Hospicare receptionist is speaking...";
       }
     }
 
@@ -671,7 +671,7 @@
             } else if (payload.type === "transcript" && payload.text) {
               appendMessage(payload.role || "agent", payload.text);
             } else if (payload.type === "call_ended") {
-              appendMessage("system", "Call completed and ended by CityCare receptionist.");
+              appendMessage("system", "Call completed and ended by Hospicare receptionist.");
               setTimeout(() => {
                 if (pc) stopCall();
               }, 400);
@@ -753,7 +753,7 @@
       pcId = null;
       pendingCandidates.length = 0;
       remoteAudio.srcObject = null;
-      setCallButtonLabel("Call CityCare");
+      setCallButtonLabel("Call Hospicare");
       callBtn.classList.remove("hangup");
       callBtn.disabled = false;
       setStatus("Disconnected");
@@ -766,7 +766,7 @@
     });
 
     clearBtn.addEventListener("click", () => {
-      transcriptEl.innerHTML = '<div class="msg system">Transcript cleared. Click "Call CityCare" to start a call.</div>';
+      transcriptEl.innerHTML = '<div class="msg system">Transcript cleared. Click "Call Hospicare" to start a call.</div>';
     });
   </script>
 </body>

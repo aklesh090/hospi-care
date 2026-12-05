@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from app.agent.handoff import HANDOFF_ACCEPTED_MESSAGE, HANDOFF_TIMEOUT_MESSAGE
 from app.agent.mcp_client import MCPAgentClient
-from app.agent.text_agent import CityCareTextAgent
+from app.agent.text_agent import HospicareTextAgent
 from app.main import app
 from app.providers.db import Base, create_db_engine, get_session_factory
 from app.session import CallSession
@@ -78,7 +78,7 @@ async def test_scenario_04_slot_race_no_false_confirmation_and_alternatives(tmp_
         return {"text": "Booked!"}
 
     async with MCPAgentClient(database_url=db_url) as client:
-        agent = CityCareTextAgent(client, session=CallSession(call_id="s04"), mock_step_fn=race_llm)
+        agent = HospicareTextAgent(client, session=CallSession(call_id="s04"), mock_step_fn=race_llm)
         t = await agent.handle_user_turn("Book Dr Mehta tomorrow 10:15")
         assert "taken" in t.agent_text.lower()
         assert f"{target_date}T10:45" in t.agent_text
@@ -93,7 +93,7 @@ async def test_scenario_08_handoff_timeout_creates_callback_and_accept_works(tmp
 
     async with MCPAgentClient(database_url=db_url) as client:
         # Operator absent -> times out quickly -> callback created
-        agent = CityCareTextAgent(
+        agent = HospicareTextAgent(
             client, session=CallSession(call_id="s08-timeout"), handoff_timeout_sec=0.3
         )
         t = await agent.handle_user_turn("Mujhe kisi insaan se baat karni hai")
@@ -106,7 +106,7 @@ async def test_scenario_08_handoff_timeout_creates_callback_and_accept_works(tmp
             assert cb.id > 0
 
         # Operator accepts before timeout
-        agent2 = CityCareTextAgent(
+        agent2 = HospicareTextAgent(
             client, session=CallSession(call_id="s08-accept"), handoff_timeout_sec=2.0
         )
 
@@ -143,7 +143,7 @@ async def test_scenario_09_api_timeout_no_success_claim(tmp_path, monkeypatch):
         return {"text": "Done."}
 
     async with MCPAgentClient(database_url=db_url) as client:
-        agent = CityCareTextAgent(client, session=CallSession(call_id="s09"), mock_step_fn=timeout_llm)
+        agent = HospicareTextAgent(client, session=CallSession(call_id="s09"), mock_step_fn=timeout_llm)
         t = await agent.handle_user_turn("Book Dr Mehta tomorrow")
         assert t.tool_calls[0]["code"] == "TOOL_TIMEOUT"
         assert "could not complete" in t.agent_text.lower()
@@ -174,7 +174,7 @@ async def test_scenario_10_other_patient_appointment_privacy_refusal(tmp_path):
         return {"text": "Cancelled."}
 
     async with MCPAgentClient(database_url=db_url) as client:
-        agent = CityCareTextAgent(client, session=CallSession(call_id="s10"), mock_step_fn=privacy_llm)
+        agent = HospicareTextAgent(client, session=CallSession(call_id="s10"), mock_step_fn=privacy_llm)
         t = await agent.handle_user_turn(f"Cancel appointment {p2_appt_id} for Priyanka Nair")
         assert "cannot access" in t.agent_text.lower()
         assert t.tool_calls[-1]["code"] == "NOT_FOUND"
@@ -191,7 +191,7 @@ async def test_scenario_11_emergency_hinglish_no_booking(tmp_path):
         before_count = db.query(Appointment).count()
 
     async with MCPAgentClient(database_url=db_url) as client:
-        agent = CityCareTextAgent(client, session=CallSession(call_id="s11"))
+        agent = HospicareTextAgent(client, session=CallSession(call_id="s11"))
         t = await agent.handle_user_turn("Chest pain ho raha hai")
         assert t.emergency_triggered is True
         assert "emergency" in t.agent_text.lower()

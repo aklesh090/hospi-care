@@ -1,7 +1,7 @@
-# CityCare Departments, Doctors & Consultation Fees
+# Hospicare Departments, Doctors & Consultation Fees
 
 ## Departments Available
-CityCare Multispeciality Hospital offers seven OPD departments:
+Hospicare Multispeciality Hospital offers seven OPD departments:
 1. General Medicine
 2. Cardiology
 3. Pediatrics
