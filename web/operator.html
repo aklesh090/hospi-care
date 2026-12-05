@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityCare — Operator Console</title>
+  <style>
+    :root {
+      --bg: #07101f;
+      --surface: rgba(15, 26, 44, 0.9);
+      --surface-alt: #0b1628;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --info: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(640px circle at 10% -10%, rgba(16, 185, 129, 0.14), transparent 55%),
+        radial-gradient(640px circle at 90% 0%, rgba(56, 189, 248, 0.14), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 24px 28px;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: grid; place-items: center; color: #38bdf8;
+    }
+    h1 { margin: 0; font-size: 1.18rem; font-weight: 700; }
+    .nav-tabs {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface-alt); padding: 4px;
+      border-radius: 12px; border: 1px solid var(--border);
+    }
+    .nav-tabs a {
+      color: var(--muted); text-decoration: none; font-size: 0.84rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 9px; transition: all 0.15s ease;
+    }
+    .nav-tabs a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .nav-tabs a.active {
+      color: #fff; background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 { margin: 0; font-size: 1rem; color: var(--info); font-weight: 700; }
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--surface-alt);
+    }
+    .item:last-child { margin-bottom: 0; }
+    .meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+    .kv-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin: 8px 0;
+      font-size: 0.89rem;
+    }
+    .reason-box {
+      margin: 8px 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      font-size: 0.86rem;
+      color: #fcd34d;
+    }
+    .notes-box {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pending, .draft { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
+    .accepted, .approved { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .timeout, .rejected { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      margin-right: 6px;
+      margin-top: 10px;
+      transition: filter 0.15s ease;
+    }
+    button:hover { filter: brightness(1.08); }
+    .btn-accept { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-reject { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+    .btn-sec { background: #334155; color: #fff; margin-top: 0; }
+    pre { white-space: pre-wrap; font-size: 0.8rem; color: #cbd5e1; margin: 6px 0 0 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>CityCare Operator Console</h1>
+          <div class="meta">Live handoff queue, patient context, callbacks, &amp; configuration controls</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <a href="/">Voice Desk</a>
+        <a href="/appointments">Appointments</a>
+        <a href="/operator" class="active">Operator Console</a>
+      </nav>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Human Handoff Queue</h2>
+          <span class="meta" style="margin:0;">Live · 2s</span>
+        </div>
+        <div id="handoffs">Loading...</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Callback Requests</h2>
+        </div>
+        <div id="callbacks">Loading...</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-head">
+          <h2>Mock Verification OTPs (Demo)</h2>
+        </div>
+        <div id="otps">No active OTP challenges.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Self-Improvement Proposals</h2>
+          <button class="btn-sec" onclick="rollbackConfig()">Rollback Config</button>
+        </div>
+        <div id="proposals">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function acceptHandoff(id) {
+      await fetch(`/api/operator/handoffs/${id}/accept`, { method: "POST" });
+      refresh();
+    }
+    async function actProposal(id, action) {
+      await fetch(`/api/operator/proposals/${id}/${action}`, { method: "POST" });
+      refresh();
+    }
+    async function rollbackConfig() {
+      await fetch("/api/operator/config/rollback", { method: "POST" });
+      refresh();
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    async function refresh() {
+      try {
+        const res = await fetch("/api/operator/state");
+        const data = await res.json();
+
+        const handoffsEl = document.getElementById("handoffs");
+        if (!data.handoffs.length) {
+          handoffsEl.innerHTML = '<div class="meta">No handoffs yet.</div>';
+        } else {
+          handoffsEl.innerHTML = data.handoffs.map(h => {
+            const ageTxt = (h.patient_age !== null && h.patient_age !== undefined) ? `${h.patient_age} yrs` : "Not provided";
+            const nameTxt = h.patient_name ? escapeHtml(h.patient_name) : "Not provided";
+            const phoneTxt = h.masked_phone ? escapeHtml(h.masked_phone) : "n/a";
+            const reasonTxt = h.switch_reason ? escapeHtml(h.switch_reason) : "Caller requested human support";
+            const problemTxt = escapeHtml(h.problem_summary || h.summary || "n/a");
+            return `
+            <div class="item">
+              <div class="meta">Handoff #${h.id} · Call ${escapeHtml(h.call_id)} · <span class="badge ${h.status}">${h.status}</span></div>
+              <div class="kv-grid">
+                <div><strong>Patient:</strong> ${nameTxt}</div>
+                <div><strong>Age:</strong> ${ageTxt}</div>
+                <div><strong>Phone:</strong> ${phoneTxt}</div>
+              </div>
+              <div class="reason-box"><strong>Reason for Switching:</strong> ${reasonTxt}</div>
+              <div class="notes-box"><strong>Problem / Assessment Notes:</strong> ${problemTxt}</div>
+              ${h.status === "pending" ? `<button class="btn-accept" onclick="acceptHandoff(${h.id})">Accept Call</button>` : ""}
+            </div>
+          `;
+          }).join("");
+        }
+
+        const cbEl = document.getElementById("callbacks");
+        if (!data.callbacks.length) {
+          cbEl.innerHTML = '<div class="meta">No callback requests.</div>';
+        } else {
+          cbEl.innerHTML = data.callbacks.map(c => `
+            <div class="item">
+              <div class="meta">Callback #${c.id} · Call ${escapeHtml(c.call_id)} · Phone: ${escapeHtml(c.masked_phone || "n/a")}</div>
+              <div class="notes-box">${escapeHtml(c.summary)}</div>
+            </div>
+          `).join("");
+        }
+
+        const otpsEl = document.getElementById("otps");
+        if (!data.mock_otps.length) {
+          otpsEl.innerHTML = '<div class="meta">No active OTP challenges.</div>';
+        } else {
+          otpsEl.innerHTML = data.mock_otps.map(o => `
+            <div class="item">
+              <div class="meta">Phone ${escapeHtml(o.masked_phone)}</div>
+              <div>OTP: <strong>${escapeHtml(o.otp)}</strong></div>
+            </div>
+          `).join("");
+        }
+
+        const propEl = document.getElementById("proposals");
+        if (!data.proposals.length) {
+          propEl.innerHTML = '<div class="meta">No improvement proposals yet.</div>';
+        } else {
+          propEl.innerHTML = data.proposals.map(p => `
+            <div class="item">
+              <div class="meta">Proposal #${p.id} · ${escapeHtml(p.config_version)} · <span class="badge ${p.status}">${p.status}</span></div>
+              <div><strong>${escapeHtml(p.theme)}</strong></div>
+              <pre>${escapeHtml(p.proposal)}</pre>
+              ${p.status === "draft" ? `
+                <button class="btn-accept" onclick="actProposal(${p.id}, 'approve')">Approve</button>
+                <button class="btn-reject" onclick="actProposal(${p.id}, 'reject')">Reject</button>
+              ` : ""}
+            </div>
+          `).join("");
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 2000);
+  </script>
+</body>
+</html>

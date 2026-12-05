@@ -1,0 +1,15 @@
+pipecat-ai[webrtc,silero,deepgram,cartesia,google]
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+python-dotenv
+loguru
+mcp
+google-genai
+pytest
+pytest-asyncio
+httpx
+pyyaml
+streamlit
+numpy

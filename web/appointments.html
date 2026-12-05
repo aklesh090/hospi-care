@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityCare — Appointments Directory</title>
+  <style>
+    :root {
+      --bg: #07101f;
+      --surface: rgba(15, 26, 44, 0.9);
+      --surface-alt: #0b1628;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --info: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(640px circle at 10% -10%, rgba(16, 185, 129, 0.14), transparent 55%),
+        radial-gradient(640px circle at 90% 0%, rgba(56, 189, 248, 0.14), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 24px 28px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: grid; place-items: center; color: #34d399;
+    }
+    h1 { margin: 0; font-size: 1.18rem; font-weight: 700; }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .nav-tabs {
+      display: flex; align-items: center; gap: 6px;
+      background: var(--surface-alt); padding: 4px;
+      border-radius: 12px; border: 1px solid var(--border);
+    }
+    .nav-tabs a {
+      color: var(--muted); text-decoration: none; font-size: 0.84rem; font-weight: 600;
+      padding: 7px 14px; border-radius: 9px; transition: all 0.15s ease;
+    }
+    .nav-tabs a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .nav-tabs a.active {
+      color: #fff; background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid #64748b;
+      border-radius: 14px;
+      padding: 15px 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+    }
+    .stat-box.booked-box { border-top-color: #10b981; }
+    .stat-box.cancelled-box { border-top-color: #ef4444; }
+    .stat-box.completed-box { border-top-color: #38bdf8; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    .stat-val { font-size: 1.75rem; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    input, select, button {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--info); }
+    input { flex: 1; min-width: 240px; }
+    button {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 10px 18px;
+      transition: filter 0.15s ease;
+    }
+    button:hover { filter: brightness(1.1); }
+    .sync-tag {
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #34d399;
+    }
+
+    .table-wrap { overflow-x: auto; padding: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    thead th {
+      background: rgba(11, 22, 40, 0.85);
+      text-align: left;
+      padding: 13px 14px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover td { background: rgba(56, 189, 248, 0.06); }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.83rem; color: #cbd5e1; }
+    .dept-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(148, 163, 184, 0.12);
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .booked { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .cancelled { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .completed { background: rgba(56, 189, 248, 0.18); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      border-radius: 7px;
+      margin-right: 4px;
+    }
+    .btn-complete { background: linear-gradient(135deg, #10b981, #059669); }
+    .btn-cancel { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    .sub { font-size: 0.84rem; color: var(--muted); text-align: center; padding: 26px !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <div>
+          <h1>CityCare Hospital — Appointments</h1>
+          <div class="meta">Live appointment directory with patient details, doctor assignments, and slot timings</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <a href="/">Voice Desk</a>
+        <a href="/appointments" class="active">Appointments</a>
+        <a href="/operator">Operator Console</a>
+      </nav>
+    </header>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-label">Total Appointments</div>
+        <div id="statTotal" class="stat-val">0</div>
+      </div>
+      <div class="stat-box booked-box">
+        <div class="stat-label">Booked</div>
+        <div id="statBooked" class="stat-val" style="color:#34d399;">0</div>
+      </div>
+      <div class="stat-box cancelled-box">
+        <div class="stat-label">Cancelled</div>
+        <div id="statCancelled" class="stat-val" style="color:#f87171;">0</div>
+      </div>
+      <div class="stat-box completed-box">
+        <div class="stat-label">Completed</div>
+        <div id="statCompleted" class="stat-val" style="color:#38bdf8;">0</div>
+      </div>
+    </div>
+
+    <div class="card controls">
+      <input id="searchInput" type="text" placeholder="Search by patient name, doctor, department, or #ID..." />
+      <select id="statusFilter">
+        <option value="all">All Statuses</option>
+        <option value="booked">Booked</option>
+        <option value="cancelled">Cancelled</option>
+        <option value="completed">Completed</option>
+      </select>
+      <span class="sync-tag">Auto-sync 5s</span>
+      <button id="refreshBtn" type="button">Refresh</button>
+    </div>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patient</th>
+            <th>Age</th>
+            <th>Phone</th>
+            <th>Doctor</th>
+            <th>Department</th>
+            <th>Slot Time</th>
+            <th>Fee</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="apptRows">
+          <tr><td colspan="10" class="sub">Loading appointments...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const statusFilter = document.getElementById("statusFilter");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const apptRows = document.getElementById("apptRows");
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function formatSlot(start, end) {
+      if (!start) return "n/a";
+      const [day, startTime] = start.split("T");
+      const endTime = end && end.includes("T") ? end.split("T")[1] : "";
+      return endTime ? `${day} · ${startTime} - ${endTime}` : `${day} · ${startTime}`;
+    }
+
+    async function updateStatus(id, action) {
+      try {
+        await fetch(`/api/appointments/${id}/${action}`, { method: "POST" });
+        loadAppointments();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function loadAppointments() {
+      const status = statusFilter.value;
+      const search = searchInput.value.trim();
+      const params = new URLSearchParams();
+      if (status && status !== "all") params.set("status", status);
+      if (search) params.set("search", search);
+
+      try {
+        const res = await fetch(`/api/appointments?${params.toString()}`);
+        const payload = await res.json();
+        const data = payload.data || {};
+        const counts = data.counts || {};
+        const items = data.appointments || [];
+
+        document.getElementById("statTotal").textContent = counts.total ?? items.length;
+        document.getElementById("statBooked").textContent = counts.booked ?? 0;
+        document.getElementById("statCancelled").textContent = counts.cancelled ?? 0;
+        document.getElementById("statCompleted").textContent = counts.completed ?? 0;
+
+        if (!items.length) {
+          apptRows.innerHTML = '<tr><td colspan="10" class="sub">No matching appointments found.</td></tr>';
+          return;
+        }
+
+        apptRows.innerHTML = items.map(a => `
+          <tr>
+            <td class="mono"><strong>#${a.appointment_id}</strong></td>
+            <td><strong>${escapeHtml(a.patient_name)}</strong></td>
+            <td>${a.patient_age !== null && a.patient_age !== undefined ? `${a.patient_age} yrs` : "n/a"}</td>
+            <td class="mono">${escapeHtml(a.masked_phone)}</td>
+            <td>${escapeHtml(a.doctor_name)}</td>
+            <td><span class="dept-pill">${escapeHtml(a.department)}</span></td>
+            <td class="mono">${escapeHtml(formatSlot(a.slot_start, a.slot_end))}</td>
+            <td>&#8377;${a.fee}</td>
+            <td><span class="badge ${escapeHtml(a.status)}">${escapeHtml(a.status)}</span></td>
+            <td>
+              ${a.status === "booked"
+                ? `<button class="btn-sm btn-complete" onclick="updateStatus(${a.appointment_id}, 'complete')">Done</button><button class="btn-sm btn-cancel" onclick="updateStatus(${a.appointment_id}, 'cancel')">Cancel</button>`
+                : `<span class="mono" style="color:var(--muted);">—</span>`}
+            </td>
+          </tr>
+        `).join("");
+      } catch (err) {
+        console.error(err);
+        apptRows.innerHTML = '<tr><td colspan="10" class="sub">Failed to load appointments.</td></tr>';
+      }
+    }
+
+    searchInput.addEventListener("input", loadAppointments);
+    statusFilter.addEventListener("change", loadAppointments);
+    refreshBtn.addEventListener("click", loadAppointments);
+    loadAppointments();
+    setInterval(loadAppointments, 5000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+.pytest_cache/
+reports/*.json
+reports/*.md
+!reports/.gitkeep
+scratch/
+*.log
